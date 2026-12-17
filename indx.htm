@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مطبعة لؤلؤ للطباعة والتصميم والدعاية والإعلان">
+<title>مطبعة لؤلؤ | للطباعة والدعاية والإعلان</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Cairo, sans-serif;
+  background: #0c0c0c;
+  color: #fff;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  padding: 18px 0;
+  background: #111;
+  border-bottom: 1px solid #292929;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: #ff3030;
+}
+
+.logo span {
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #ff6060;
+}
+
+.hero {
+  padding: 110px 0;
+  background: radial-gradient(
+    circle at 80% 50%,
+    #481515,
+    transparent 45%
+  ), #0c0c0c;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.5;
+  font-weight: 900;
+}
+
+.hero h1 span,
+.section-title span {
+  color: #ff3030;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 2;
+  margin: 20px 0 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: #ff3030;
+  color: white;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 7px;
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+section {
+  padding: 75px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.section-title p {
+  color: #999;
+  margin-top: 8px;
+}
+
+.services {
+  background: #121212;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(230px, 1fr)
+  );
+  gap: 20px;
+}
+
+.card {
+  background: #1b1b1b;
+  border: 1px solid #303030;
+  padding: 28px 20px;
+  border-radius: 13px;
+  text-align: center;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #ff3030;
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.card button {
+  width: 100%;
+}
+
+/* معرض الأعمال */
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 18px;
+}
+
+.work {
+  min-height: 170px;
+  background: linear-gradient(140deg, #3b1717, #222);
+  border: 1px solid #444;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 20px;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  transition: .3s;
+}
+
+.work:hover {
+  border-color: #ff3030;
+  transform: translateY(-3px);
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 30px 0 20px;
+}
+
+.gallery-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(170px, 1fr)
+  );
+  gap: 15px;
+}
+
+.gallery-item {
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.gallery-item:hover {
+  border-color: #ff3030;
+}
+
+.product-visual {
+  height: 190px;
+  margin: 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 76px;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255,255,255,.16), transparent 35%),
+    linear-gradient(135deg, #522020, #202020 70%);
+  border: 1px solid #5a3434;
+}
+
+.product-table {
+  width: 90%;
+  margin: 12px auto;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 14px;
+}
+
+.product-table th,
+.product-table td {
+  border: 1px solid #444;
+  padding: 9px;
+}
+
+.product-table th {
+  background: #292929;
+  color: #ff6060;
+}
+
+.product-table td {
+  background: #222;
+}
+
+.product-order {
+  display: block;
+  width: 90%;
+  margin: 12px auto 15px;
+  text-align: center;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.gallery-item p {
+  padding: 8px 10px;
+  color: #ccc;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.product-details {
+  width: calc(100% - 20px);
+  margin: 8px 10px 12px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.product-details th,
+.product-details td {
+  border: 1px solid #454545;
+  padding: 8px 5px;
+}
+
+.product-details th {
+  background: #292020;
+  color: #ff7777;
+}
+
+.product-order-btn {
+  display: block;
+  width: calc(100% - 20px);
+  margin: 0 10px 12px;
+  text-align: center;
+}
+
+.empty-gallery {
+  color: #999;
+  text-align: center;
+  padding: 30px;
+  border: 1px dashed #555;
+  border-radius: 10px;
+  grid-column: 1 / -1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* من نحن */
+
+.about {
+  background: #151515;
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #aaa;
+  line-height: 2.2;
+}
+
+/* التواصل */
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: #aaa;
+  margin: 15px 0 25px;
+}
+
+/* الفوتر */
+
+footer {
+  background: #080808;
+  border-top: 1px solid #292929;
+  padding: 28px 10px;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+}
+
+.designer {
+  color: #ff3030;
+  font-weight: 800;
+}
+
+/* نافذة الطلب */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 25px 12px;
+}
+
+.modal.active {
+  display: block;
+}
+
+.modal-box {
+  background: #171717;
+  border: 1px solid #444;
+  border-radius: 15px;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal-box h2 {
+  color: #ff3030;
+  margin-bottom: 5px;
+}
+
+.modal-box .sub {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 12px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 7px;
+  color: white;
+  font-family: inherit;
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #ff3030;
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field input[type=file] {
+  padding: 10px;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(90px, 1fr)
+  );
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.preview-item {
+  min-width: 0;
+}
+
+.preview img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #555;
+}
+
+.file-name {
+  font-size: 10px;
+  color: #aaa;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  font-size: 11px;
+  color: #999;
+  margin-top: 6px;
+}
+
+.submit {
+  width: 100%;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.success-note {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+/* نافذة عرض الصورة وطلبها */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px 20px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-height: 90vh;
+}
+
+.lightbox img {
+  max-width: min(100%, 1000px);
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.order-image-btn {
+  font-size: 16px;
+  min-width: 260px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  nav {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  nav ul {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 75px 0;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .section-title h2 {
+    font-size: 28px;
+  }
+}
+
+@media(max-width:600px) {
+  .order-image-btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- القائمة الرئيسية -->
+
+<header>
+  <div class="container">
+    <nav>
+
+      <div class="logo">
+        لؤلؤ <span>PRINT</span>
+      </div>
+
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#portfolio">أعمالنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+
+    </nav>
+  </div>
+</header>
+
+<!-- الرئيسية -->
+
+<section class="hero" id="home">
+  <div class="container">
+
+    <div class="hero-content">
+
+      <h1>
+        أفكارك تستحق<br>
+        <span>طباعة مميزة</span>
+      </h1>
+
+      <p>
+        مطبعة لؤلؤ للطباعة والدعاية والإعلان.<br>
+        نحوّل أفكارك إلى تصميمات ومطبوعات بجودة واحترافية.
+      </p>
+
+      <a href="#services" class="btn">
+        اطلب خدمتك الآن
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- الخدمات -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>خدمات <span>مطبعة لؤلؤ</span></h2>
+      <p>اضغط على الخدمة المطلوبة وابدأ تسجيل طلبك</p>
+    </div>
+
+    <div class="cards" id="servicesContainer"></div>
+
+  </div>
+</section>
+
+<!-- معرض الأعمال -->
+
+<section id="portfolio">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>أعمالنا <span>الإبداعية</span></h2>
+      <p>
+        اكتشف مجموعة من أعمالنا في الطباعة والتصميم والدعاية والإعلان
+      </p>
+    </div>
+
+    <div
+      class="portfolio-grid"
+      id="portfolioCategories"
+    ></div>
+
+    <div id="galleryView" hidden>
+
+      <div class="gallery-header">
+
+        <h3 id="galleryTitle"></h3>
+
+        <div class="gallery-actions">
+          <button
+            type="button"
+            class="btn"
+            id="backToCategories"
+          >
+            رجوع للأقسام
+          </button>
+        </div>
+
+      </div>
+
+      <div
+        class="gallery-grid"
+        id="galleryImages"
+      ></div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- من نحن -->
+
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>من <span>نحن؟</span></h2>
+    </div>
+
+    <p>
+      مطبعة لؤلؤ متخصصة في الطباعة والتصميم والدعاية والإعلان.
+      نسعى لتقديم أفضل جودة وأفكار إبداعية تناسب احتياجات عملائنا.
+      هدفنا تحويل كل فكرة إلى عمل مميز.
+    </p>
+
+  </div>
+</section>
+
+<!-- تواصل معنا -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>تواصل <span>معنا</span></h2>
+    </div>
+
+    <p>
+      للطلب والاستفسار تواصل معنا مباشرة عبر واتساب
+    </p>
+
+    <a
+      href="https://wa.me/201270496565"
+      class="btn"
+      target="_blank"
+      rel="noopener"
+    >
+      01270496565
+    </a>
+
+  </div>
+</section>
+
+<!-- الفوتر -->
+
+<footer>
+
+  <p>
+    جميع الحقوق محفوظة لدى
+    <strong>مطبعة لؤلؤ © 2026</strong>
+  </p>
+
+  <p>
+    تصميم وتطوير الموقع بواسطة
+    <span class="designer">Reda Emad</span>
+  </p>
+
+  <p>
+    للتواصل:
+    <span class="designer">01041987177</span>
+  </p>
+
+</footer>
+
+<!-- نافذة طلب الخدمة -->
+
+<div class="modal" id="orderModal" aria-hidden="true">
+
+  <div class="modal-box">
+
+    <button
+      class="close"
+      type="button"
+      id="closeModal"
+    >
+      ×
+    </button>
+
+    <h2 id="modalTitle">طلب خدمة</h2>
+
+    <p class="sub">
+      من فضلك املأ البيانات التالية لتسجيل طلبك
+    </p>
+
+    <form id="orderForm">
+
+      <div class="field">
+        <label for="customerName">الاسم</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="اكتب اسمك"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="customerPhone">رقم الهاتف</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="رقم التواصل"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="details">تفاصيل الطلب</label>
+        <textarea
+          id="details"
+          placeholder="اكتب تفاصيل الخدمة التي تريدها..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label for="quantity">الكمية المطلوبة</label>
+        <input
+          type="number"
+          id="quantity"
+          min="1"
+          placeholder="مثلاً 100"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="size">المقاس أو الحجم (اختياري)</label>
+        <input
+          type="text"
+          id="size"
+          placeholder="مثلاً A4 أو 30 × 40"
+        >
+      </div>
+
+      <div class="field">
+        <label for="delivery">
+          موعد التسليم المطلوب (اختياري)
+        </label>
+        <input type="date" id="delivery">
+      </div>
+
+      <div class="field">
+
+        <label for="files">
+          رفع الصور أو الملفات
+        </label>
+
+        <input
+          type="file"
+          id="files"
+          multiple
+          accept="image/*,.pdf,.doc,.docx"
+        >
+
+        <p class="hint">
+          يمكنك اختيار أكثر من صورة أو ملف.
+        </p>
+
+        <div class="preview" id="preview"></div>
+
+      </div>
+
+      <button type="submit" class="btn submit">
+        إرسال الطلب عبر واتساب
+      </button>
+
+      <p class="success-note">
+        سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك.
+        يرجى إرفاق الملفات يدويًا في المحادثة.
+      </p>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- نافذة تكبير الصورة مع زر الطلب -->
+
+<div
+  class="lightbox"
+  id="lightbox"
+  aria-hidden="true"
+>
+
+  <button
+    type="button"
+    class="lightbox-close"
+    id="closeLightbox"
+    aria-label="إغلاق"
+  >
+    ×
+  </button>
+
+  <div class="lightbox-content">
+
+    <img
+      id="lightboxImage"
+      src=""
+      alt="صورة من أعمال مطبعة لؤلؤ"
+    >
+
+    <button
+      type="button"
+      class="btn order-image-btn"
+      id="orderImageBtn"
+    >
+      اطلب التصميم ده عبر واتساب
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+"use strict";
+
+// رقم واتساب المطبعة
+
+const WHATSAPP_NUMBER = "201270496565";
+
+// بيانات الخدمات
+
+const services = [
+
+  {
+    name: "الطباعة",
+    icon: "🖨️",
+    desc: "طباعة ورقية وتجارية بمختلف المقاسات."
+  },
+
+  {
+    name: "التصميم الإعلاني",
+    icon: "🎨",
+    desc: "تصميم إعلانات وبوسترات وسوشيال ميديا."
+  },
+
+  {
+    name: "طباعة المجات",
+    icon: "☕",
+    desc: "طباعة الأكواب والهدايا حسب التصميم المطلوب."
+  },
+
+  {
+    name: "اليافطات واللافتات",
+    icon: "🪧",
+    desc: "تصميم وتنفيذ اليافطات والإعلانات."
+  },
+
+  {
+    name: "التابلوهات",
+    icon: "🖼️",
+    desc: "تابلوهات وديكورات مطبوعة."
+  },
+
+  {
+    name: "الكروت الشخصية",
+    icon: "💳",
+    desc: "تصميم وطباعة الكروت الشخصية."
+  },
+
+  {
+    name: "الفلايرات والبروشورات",
+    icon: "📄",
+    desc: "مطبوعات دعائية وتسويقية."
+  },
+
+  {
+    name: "خدمات أخرى",
+    icon: "📦",
+    desc: "اكتب لنا الخدمة التي تحتاجها."
+  }
+
+];
+
+const servicesContainer =
+  document.getElementById("servicesContainer");
+
+let selectedService = "";
+
+// عرض الخدمات
+
+services.forEach(service => {
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = service.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = service.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = service.desc;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn";
+  button.textContent = "اطلب الآن";
+
+  button.addEventListener("click", () => {
+    openModal(service.name);
+  });
+
+  card.append(icon, title, desc, button);
+
+  servicesContainer.appendChild(card);
+
+});
+
+// فتح نافذة الطلب
+
+function openModal(service) {
+
+  selectedService = service;
+
+  document.getElementById("modalTitle").textContent =
+    "طلب " + service;
+
+  const modal = document.getElementById("orderModal");
+
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("modal-open");
+
+}
+
+// إغلاق نافذة الطلب
+
+function closeModal() {
+
+  const modal = document.getElementById("orderModal");
+
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+
+  document.body.classList.remove("modal-open");
+
+}
+
+document.getElementById("closeModal")
+  .addEventListener("click", closeModal);
+
+document.getElementById("orderModal")
+  .addEventListener("click", event => {
+
+    if (event.target.id === "orderModal") {
+      closeModal();
+    }
+
+  });
+
+// أقسام معرض الأعمال
+
+const portfolioSections = [
+
+  {
+    id: "printing",
+    name: "أعمال الطباعة",
+    icon: "🖨️"
+  },
+
+  {
+    id: "design",
+    name: "التصميمات",
+    icon: "🎨"
+  },
+
+  {
+    id: "banners",
+    name: "اليافطات واللافتات",
+    icon: "🪧"
+  },
+
+  {
+    id: "gifts",
+    name: "الهدايا والمجات",
+    icon: "🎁"
+  }
+
+];
+
+const portfolioCategories =
+  document.getElementById("portfolioCategories");
+
+const galleryView =
+  document.getElementById("galleryView");
+
+const galleryImages =
+  document.getElementById("galleryImages");
+
+const galleryTitle =
+  document.getElementById("galleryTitle");
+
+let activeCategory = null;
+
+// صور المعرض الثابتة التي يحددها صاحب الموقع فقط.
+// ضع صورك داخل مجلد images بجوار ملف index.html.
+// ثم أضف بيانات كل صورة داخل القائمة بالأسفل.
+
+const galleryItems = [
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 2", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 3", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 4", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 5", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 6", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 7", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 8", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 9", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 2", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 3", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 4", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 5", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 6", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 7", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 8", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 9", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "design", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 2", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 3", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 4", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 5", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 6", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 7", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 8", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 9", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "banners", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 2", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 3", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 4", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 5", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 6", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 7", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 8", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 9", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30}
+];
+
+// عرض أقسام المعرض
+
+function renderCategories() {
+
+  portfolioCategories.replaceChildren();
+
+  portfolioSections.forEach(section => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "work";
+
+    button.textContent =
+      section.icon + " " + section.name;
+
+    button.addEventListener("click", () => {
+      openGallery(section);
+    });
+
+    portfolioCategories.appendChild(button);
+
+  });
+
+}
+
+// فتح القسم
+
+function openGallery(section) {
+
+  activeCategory = section;
+
+  galleryTitle.textContent = section.name;
+
+  portfolioCategories.hidden = true;
+  galleryView.hidden = false;
+
+  renderGallery();
+
+}
+
+// الرجوع للأقسام
+
+function backToCategories() {
+
+  activeCategory = null;
+
+  galleryView.hidden = true;
+  portfolioCategories.hidden = false;
+
+}
+
+// عرض الصور الثابتة
+
+function renderGallery() {
+  galleryImages.replaceChildren();
+
+  const items = galleryItems.filter(item => item.category === activeCategory.id);
+
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-gallery";
+    empty.textContent = "لا توجد عينات في هذا القسم حاليًا.";
+    galleryImages.appendChild(empty);
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const wrapper = document.createElement("article");
+    wrapper.className = "gallery-item";
+
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.name;
+    img.loading = "lazy";
+    img.addEventListener("click", () => openLightbox(item.src, item.name));
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const caption = document.createElement("p");
+    caption.textContent = item.description;
+
+    const table = document.createElement("table");
+    table.className = "product-table";
+
+    const head = document.createElement("tr");
+    head.innerHTML = "<th>المقاس</th><th>السعر</th>";
+
+    const row = document.createElement("tr");
+
+    const sizeCell = document.createElement("td");
+    sizeCell.textContent = item.size;
+
+    const priceCell = document.createElement("td");
+    priceCell.textContent = item.price + " جنيه";
+
+    row.append(sizeCell, priceCell);
+    table.append(head, row);
+
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.className = "btn product-order";
+    orderButton.textContent = "اطلب المنتج الآن";
+    orderButton.addEventListener("click", () => orderProduct(item));
+
+    wrapper.append(img, title, caption, table, orderButton);
+    galleryImages.appendChild(wrapper);
+  });
+}
+
+// زر الرجوع للأقسام
+
+document.getElementById("backToCategories")
+  .addEventListener("click", backToCategories);
+
+// طلب المنتج عبر واتساب
+
+function orderProduct(item) {
+  const message = `السلام عليكم، أريد طلب عينة من مطبعة لؤلؤ:
+
+القسم: ${activeCategory ? activeCategory.name : ""}
+اسم المنتج: ${item.name}
+المقاس: ${item.size}
+السعر: ${item.price} جنيه
+
+من فضلكم أريد تأكيد الطلب.
+شكراً لكم.`;
+
+  const whatsappURL =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank", "noopener");
+}
+
+// نافذة تكبير الصور وطلب التصميم
+
+let selectedImageName = "";
+
+function openLightbox(src, imageName) {
+
+  selectedImageName =
+    imageName || "تصميم من معرض مطبعة لؤلؤ";
+
+  document.getElementById("lightboxImage").src = src;
+
+  const lightbox =
+    document.getElementById("lightbox");
+
+  lightbox.classList.add("active");
+
+  lightbox.setAttribute("aria-hidden", "false");
+
+}
+
+// إغلاق الصورة
+
+function closeLightbox() {
+
+  const lightbox =
+    document.getElementById("lightbox");
+
+  lightbox.classList.remove("active");
+
+  lightbox.setAttribute("aria-hidden", "true");
+
+  document.getElementById("lightboxImage").src = "";
+
+  selectedImageName = "";
+
+}
+
+document.getElementById("closeLightbox")
+  .addEventListener("click", closeLightbox);
+
+document.getElementById("lightbox")
+  .addEventListener("click", event => {
+
+    if (event.target.id === "lightbox") {
+      closeLightbox();
+    }
+
+  });
+
+// زر طلب الصورة عبر واتساب
+
+document.getElementById("orderImageBtn")
+  .addEventListener("click", () => {
+
+    const message =
+
+`السلام عليكم، أريد طلب هذا التصميم من مطبعة لؤلؤ.
+
+اسم التصميم: ${selectedImageName}
+
+من فضلكم أريد معرفة السعر والتفاصيل.
+
+شكراً لكم.`;
+
+    const whatsappURL =
+
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    window.open(
+      whatsappURL,
+      "_blank",
+      "noopener"
+    );
+
+  });
+
+// معاينة الملفات في نموذج الطلب
+
+document.getElementById("files")
+  .addEventListener("change", function() {
+
+    const preview =
+      document.getElementById("preview");
+
+    preview.replaceChildren();
+
+    Array.from(this.files).forEach(file => {
+
+      const item = document.createElement("div");
+
+      item.className = "preview-item";
+
+      if (file.type.startsWith("image/")) {
+
+        const img = document.createElement("img");
+
+        const url = URL.createObjectURL(file);
+
+        img.src = url;
+        img.alt = file.name;
+
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+        };
+
+        item.appendChild(img);
+
+      } else {
+
+        const fileIcon = document.createElement("div");
+
+        fileIcon.textContent = "📄";
+        fileIcon.style.fontSize = "35px";
+
+        item.appendChild(fileIcon);
+
+      }
+
+      const name = document.createElement("div");
+
+      name.className = "file-name";
+      name.textContent = file.name;
+
+      item.appendChild(name);
+
+      preview.appendChild(item);
+
+    });
+
+  });
+
+// إرسال طلب الخدمة عبر واتساب
+
+document.getElementById("orderForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+      document.getElementById("customerName").value.trim();
+
+    const phone =
+      document.getElementById("customerPhone").value.trim();
+
+    const details =
+      document.getElementById("details").value.trim();
+
+    const quantity =
+      document.getElementById("quantity").value;
+
+    const size =
+      document.getElementById("size").value.trim();
+
+    const delivery =
+      document.getElementById("delivery").value;
+
+    const files =
+      Array.from(document.getElementById("files").files);
+
+    const message =
+
+`طلب جديد من موقع مطبعة لؤلؤ 🖨️
+
+الخدمة: ${selectedService}
+الاسم: ${name}
+رقم الهاتف: ${phone}
+
+تفاصيل الطلب:
+${details}
+
+الكمية: ${quantity}
+المقاس: ${size || "غير محدد"}
+موعد التسليم: ${delivery || "غير محدد"}
+
+الملفات المختارة:
+${files.length
+  ? files.map(file => file.name).join(" - ")
+  : "لا توجد ملفات"}
+
+يرجى إرفاق الملفات يدويًا في المحادثة بعد فتح واتساب.
+
+شكراً لاختياركم مطبعة لؤلؤ.`;
+
+    const whatsappURL =
+
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    window.open(
+      whatsappURL,
+      "_blank",
+      "noopener"
+    );
+
+  });
+
+// تشغيل المعرض
+
+renderCategories();
+
+</script>
+
+</body>
+</html>
